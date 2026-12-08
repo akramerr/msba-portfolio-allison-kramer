@@ -65,9 +65,4 @@ Projects from my MSBA program, with notebooks, slides, and short writeups. Noteb
 
 ---
 
-## In Progress: Soccer Player Contribution Analysis (StatsBomb Event Data)
-Using match event data to find undervalued players in less stat-visible positions, building toward ML models of which pass sequences lead to shots and goals. Code coming soon.
-
----
-
 **Contact:** akramerr@bu.edu · [LinkedIn](https://www.linkedin.com/in/allison-kramer)

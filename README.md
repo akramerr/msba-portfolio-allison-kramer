@@ -1,12 +1,30 @@
 # Allison Kramer | MSBA Data Analytics Portfolio
 M.S. Business Analytics, Boston University Questrom (Dec 2026)
-**Python · SQL · Machine Learning · Tableau · BigQuery**
+**Python · PySpark · SQL · Machine Learning · Tableau · BigQuery · Google Cloud**
 
 Projects from my MSBA program, with notebooks, slides, and short writeups. Notebooks open in Google Colab, so you can run them in your browser with no setup.
 
 ---
 
-## 1) Predicting Hospital Length of Stay in New York
+### 1) Beyond Goals and Assists: Valuing Soccer Players with Big Data
+**Goal:** Find which actions and situations turn a possession into a shot, and credit the players whose value goals and assists miss.
+**Data:** StatsBomb Open Data: 3,926 matches, 13.7M events, 19 men's and women's competitions (2000–2025)
+**Stack:** PySpark, Spark MLlib, Google Cloud Dataproc, Google Cloud Storage
+**Code:** [QST5-Beyond-Goals-and-Assists](https://github.com/akramerr/QST5-Beyond-Goals-and-Assists) · **Live dashboard:** [beyond-goals-and-assists.vercel.app](https://beyond-goals-and-assists.vercel.app)
+
+**What we did:**
+- Cleaned 13.8M rows of nested JSON into one event table on a multi-node Dataproc cluster
+- Answered 8 exploratory questions on positions, pressure, how attacks start and game state
+- Built one row per possession (741,733) with 30 features, and trained logistic regression and gradient-boosted trees, split by match
+- Turned the model's shot probabilities into a per-90 credit for every player involved
+
+**Key finding:** The gradient-boosted model predicts which possessions become shots with a test AUC of 0.921 on unseen matches, and holds up when its strongest feature is removed (0.912). It surfaces defenders and midfielders like Irene Paredes and Jorginho who drive dangerous attacks with almost no goals or assists.
+
+**Slides:** [View presentation](https://github.com/akramerr/QST5-Beyond-Goals-and-Assists/blob/main/QST5-Beyond-Goals-and-Assists-Slides.pdf)
+
+---
+
+## 2) Predicting Hospital Length of Stay in New York
 **Goal:** Predict how long each inpatient will stay, so hospitals can plan staffing, beds, and budgets proactively instead of reactively.
 **Data:** NY SPARCS Hospital Inpatient Discharges, 2024 (~2 million records, 33 columns)
 **Stack:** Python, pandas, scikit-learn, LightGBM, Google Colab
@@ -23,7 +41,7 @@ Projects from my MSBA program, with notebooks, slides, and short writeups. Noteb
 
 ---
 
-## 2) Uncovering Federal Grant Funding Patterns (2004–2023)
+## 3) Uncovering Federal Grant Funding Patterns (2004–2023)
 **Goal:** Use unsupervised ML to find natural groupings in how U.S. federal agencies structure funding, allocate resources, and support programs.
 **Data:** U.S. Government Grant Opportunities, 2004–2023 (funding amounts, award counts, eligibility, grant descriptions)
 **Stack:** Python, pandas, scikit-learn (K-Means, K-Modes, K-Prototypes), sentence transformers
@@ -38,7 +56,7 @@ Projects from my MSBA program, with notebooks, slides, and short writeups. Noteb
 
 ---
 
-## 3) Green Taxi Trends in NYC (2019–2023)
+## 4) Green Taxi Trends in NYC (2019–2023)
 **Goal:** Understand how ridership, revenue, and rider behavior changed as green taxis are phased out, and how COVID reshaped demand across boroughs.
 **Data:** NYC OpenData, 5 years of green taxi trip records plus monthly pickup/dropoff data
 **Stack:** SQL (BigQuery), Tableau
@@ -53,16 +71,5 @@ Projects from my MSBA program, with notebooks, slides, and short writeups. Noteb
 
 **Slides:** [View presentation](https://docs.google.com/presentation/d/1KS6YpFSch8oNY6BFXtMaFely0tK2B3DweXmhcqNjmVE/edit?usp=sharing)
 
----
-
-## 4) Crime vs. Employment in Los Angeles (2010–2025)
-**Goal:** Explore whether unemployment relates to crime patterns across LA.
-**Stack:** Python, pandas, Matplotlib, Seaborn
-
-**Key finding:** The correlation between unemployment and crime was weak and inconsistent. Location-based hotspots explained more of the pattern.
-
-**Slides:** [View presentation](https://docs.google.com/presentation/d/1xasSNnrMwZormB-dJKUxsLB76GSGQEomLBr8xxOp8Fg/edit?usp=sharing)
-
----
 
 **Contact:** akramerr@bu.edu · [LinkedIn](https://www.linkedin.com/in/allison-kramer)
